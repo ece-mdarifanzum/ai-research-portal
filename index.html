@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research &amp; Devil's Advocate AI Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge-row">
+        <span class="badge badge-accent">Step-by-Step Research OS</span>
+        <span class="badge badge-devil">Devil's Advocate Mode Included</span>
+      </div>
+      <h1>AI Research &amp; Devil's Advocate Hub</h1>
+      <p class="hero-subtitle">
+        A unified, step-by-step research workspace combining AI &amp; academic tools from
+        <a href="https://ssw.dreamtech4u.com/" target="_blank" rel="noopener noreferrer">ssw.dreamtech4u.com</a>
+        with specialized <strong>Devil's Advocate</strong>, counter-argument, peer-review, and verification platforms.
+      </p>
+
+      <div class="stats-bar" id="statsBar">
+        <div class="stat-pill">
+          <span class="stat-label">Total Tools</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-pill stat-pill-devil">
+          <span class="stat-label">Devil's Advocate &amp; New</span>
+          <strong id="newCount">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Research Steps</span>
+          <strong id="stepCount">0</strong>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Pinned</span>
+          <strong id="pinnedCount">0</strong>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search tools, Devil's Advocate sites, LaTeX, Colab, PubPeer... (Ctrl+K)"
+            autocomplete="off"
+          />
+          <kbd class="shortcut-hint">Ctrl+K</kbd>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-devil" id="openPromptLabBtn">
+            <span class="btn-icon">&#9876;</span>
+            Devil's Advocate Prompt Lab
+          </button>
+          <button type="button" class="btn btn-secondary" id="openAddModalBtn">
+            + Add Website
+          </button>
+        </div>
+      </div>
+
+      <div class="source-filter-row" id="sourceFilterRow">
+        <button type="button" class="chip active" data-source="all">All Sources</button>
+        <button type="button" class="chip chip-devil" data-source="new">Devil's Advocate &amp; New Additions</button>
+        <button type="button" class="chip" data-source="ssw">From ssw.dreamtech4u.com</button>
+        <button type="button" class="chip" data-source="pinned">Pinned Only</button>
+        <button type="button" class="chip chip-mode" id="linkTargetToggle" title="Toggle whether clicking a tool opens in the same tab or a new tab">
+          Open in: Same Tab
+        </button>
+      </div>
+
+      <nav class="step-pills" id="stepPills" aria-label="Research workflow steps"></nav>
+    </div>
+  </header>
+
+  <main class="container main-content" id="mainContent">
+    <div id="sectionsContainer" class="sections-container"></div>
+    <div id="emptyState" class="empty-state hidden">
+      <h3>No matching research tools found</h3>
+      <p>Try clearing your search query or switching the source/step filter.</p>
+      <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>
+        Built as a step-by-step Research &amp; Critical Review dashboard. Custom sites &amp; pinned favorites are saved locally in your browser.
+      </p>
+      <div class="footer-actions">
+        <button type="button" class="link-btn" id="exportBtn">Export Custom JSON</button>
+        <button type="button" class="link-btn" id="clearCustomBtn">Reset Custom Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Devil's Advocate Prompt Lab Modal -->
+  <div class="modal-backdrop hidden" id="promptLabModal" role="dialog" aria-modal="true" aria-labelledby="promptLabTitle">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-devil">Adversarial Research Critic</span>
+          <h2 id="promptLabTitle">Devil's Advocate Prompt Lab</h2>
+        </div>
+        <button type="button" class="icon-close" data-close-modal="promptLabModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Standard AI assistants often agree too easily. Paste your thesis claim, abstract, or methodology below, select an adversarial lens, and generate a strict critique prompt to run in ChatGPT, Claude, Gemini, Perplexity, or Debatly.
+        </p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="critiqueMode">Critique Mode</label>
+            <select id="critiqueMode">
+              <option value="reviewer2">Hostile Peer Reviewer (Reviewer #2)</option>
+              <option value="methodology">Methodology &amp; Statistical Flaw Hunter</option>
+              <option value="counter">Counter-Hypothesis &amp; Confounder Finder</option>
+              <option value="viva">Thesis Defense / Viva Cross-Examiner</option>
+              <option value="citation">Claim &amp; Evidence Verification Audit</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="researchField">Research Field / Domain</label>
+            <input type="text" id="researchField" placeholder="e.g., Deep Learning, Cybersecurity, NLP, Public Health" value="Computer Science / AI" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="claimInput">Your Hypothesis, Abstract, or Claim</label>
+          <textarea id="claimInput" rows="4" placeholder="Paste your research idea, hypothesis, methodology summary, or paragraph here..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="generatedPrompt">Generated Devil's Advocate Prompt</label>
+            <button type="button" class="btn btn-sm btn-devil" id="copyPromptBtn">Copy Prompt</button>
+          </div>
+          <textarea id="generatedPrompt" rows="8" readonly class="mono-textarea"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Website Modal -->
+  <div class="modal-backdrop hidden" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="addModalTitle">Add New Research / Devil's Advocate Site</h2>
+        <button type="button" class="icon-close" data-close-modal="addModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="addSiteForm" class="modal-body">
+        <div class="form-group">
+          <label for="siteName">Website Name</label>
+          <input type="text" id="siteName" required placeholder="e.g., ReviewerZero / Connected Papers" />
+        </div>
+        <div class="form-group">
+          <label for="siteUrl">Website URL</label>
+          <input type="url" id="siteUrl" required placeholder="https://example.com" />
+        </div>
+        <div class="form-group">
+          <label for="siteStep">Research Step</label>
+          <select id="siteStep" required></select>
+        </div>
+        <div class="form-group">
+          <label for="siteDesc">Short Description</label>
+          <input type="text" id="siteDesc" required placeholder="What does this tool help with?" />
+        </div>
+        <div class="form-group checkbox-row">
+          <input type="checkbox" id="siteIsDevil" checked />
+          <label for="siteIsDevil">Tag as Devil's Advocate / Critical Review tool</label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="addModal">Cancel</button>
+          <button type="submit" class="btn btn-devil">Save Website</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast">Copied to clipboard!</div>
+
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
